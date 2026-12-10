@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Women in Tech Learning & Mentorship Hub</title>
+<meta name="claude:search" content="Women in Tech Learning and Mentorship Hub: a beginner-friendly web app where students pick interests, find curated learning resources and workshops, filter sample mentors, send mentorship requests and track status. Organisers review requests and see anonymous feedback. Similar to a campus mentoring portal (GDG Women Techmakers task).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbfaf7;--sf:#fff;--tx:#1d1b20;--mu:#55525c;--pr:#5b2fc9;--pt:#fff;--bd:#cfcbd6;--ok:#0b6b3a;--okb:#dff5e8;--wn:#7a4b00;--wnb:#fff0d1;--er:#9b1c1c;--erb:#fde2e2;--in:#124a9c;--inb:#e0ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14121a;--sf:#1f1c28;--tx:#f1eff5;--mu:#bdb8c7;--pr:#b9a1ff;--pt:#14121a;--bd:#4a4558;--ok:#8be0b0;--okb:#143a26;--wn:#ffd37a;--wnb:#3d2d0a;--er:#ffb3b3;--erb:#4a1a1a;--in:#a9c9ff;--inb:#142a4d}}
+:root[data-theme=dark]{--bg:#14121a;--sf:#1f1c28;--tx:#f1eff5;--mu:#bdb8c7;--pr:#b9a1ff;--pt:#14121a;--bd:#4a4558;--ok:#8be0b0;--okb:#143a26;--wn:#ffd37a;--wnb:#3d2d0a;--er:#ffb3b3;--erb:#4a1a1a;--in:#a9c9ff;--inb:#142a4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.skip{position:absolute;left:-999px;top:0;background:var(--pr);color:var(--pt);padding:.6rem 1rem;z-index:20}.skip:focus{left:8px;top:8px}
+header{padding:1.2rem 1rem .6rem;max-width:1000px;margin:auto}
+header h1{margin:0;font-size:1.5rem}header p{margin:.2rem 0 0;color:var(--mu)}
+nav{max-width:1000px;margin:auto;padding:0 1rem;display:flex;gap:.4rem;flex-wrap:wrap}
+nav a{padding:.5rem .8rem;border:2px solid var(--bd);border-radius:999px;color:var(--tx);text-decoration:none;font-weight:600;background:var(--sf)}
+nav a[aria-current=page]{background:var(--pr);color:var(--pt);border-color:var(--pr)}
+main{max-width:1000px;margin:auto;padding:1rem}
+:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+h2{margin:.2rem 0 .6rem;font-size:1.3rem}h2:focus{outline:none}h3{margin:0 0 .3rem;font-size:1.05rem}
+.card,fieldset{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:1rem;margin:0 0 .9rem}
+legend{font-weight:700;padding:0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.9rem}.grid .card{margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opts label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--bd);border-radius:8px;padding:.45rem .7rem;cursor:pointer}
+.opts input{width:1.1rem;height:1.1rem;accent-color:var(--pr)}
+label.f{display:block;font-weight:600;margin:.6rem 0 .2rem}
+select,input[type=text],textarea{width:100%;font:inherit;padding:.55rem;border:2px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+button{font:inherit;font-weight:700;border-radius:8px;padding:.55rem 1rem;border:2px solid var(--pr);background:var(--pr);color:var(--pt);cursor:pointer}
+button.sec{background:transparent;color:var(--pr)}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.1rem .55rem;border-radius:999px;background:var(--inb);color:var(--in);margin:0 .25rem .25rem 0}
+.tag.b{background:var(--okb);color:var(--ok)}
+.st{display:inline-block;font-weight:700;padding:.1rem .6rem;border-radius:6px}
+.Pending{background:var(--wnb);color:var(--wn)}.Accepted,.Scheduled{background:var(--inb);color:var(--in)}.Completed{background:var(--okb);color:var(--ok)}.Declined,.Withdrawn{background:var(--erb);color:var(--er)}
+.mu{color:var(--mu)}.why{font-size:.9rem;color:var(--ok);font-weight:600}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);max-width:min(480px,94vw);width:100%}
+dialog::backdrop{background:#0008}
+#live{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:.5rem 1rem;border-radius:8px;display:none;z-index:30}
+.tbl{overflow-x:auto}
+ul.pl{padding-left:1.2rem}
+@media(prefers-reduced-motion:no-preference){nav a,button{transition:background .15s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><h1>Women in Tech Learning &amp; Mentorship Hub</h1><p>Find your starting point, learn together, and meet a mentor. No sign-up and no personal details needed.</p></header>
+<nav aria-label="Main"><a href="#start">Start here</a><a href="#resources">Resources</a><a href="#mentors">Mentors</a><a href="#requests">My requests</a><a href="#organiser">Organiser</a><a href="#about">About</a></nav>
+<main id="main" tabindex="-1"></main>
+<div id="live" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+const INT=["Web","Data & AI","Mobile","Cloud","Security","Open Source"],LV=["Beginner","Some basics","Intermediate"],GO=["Learn the basics","Build a project","Get an internship","Join a hackathon"],ST=["Pending","Accepted","Scheduled","Completed","Declined"];
+const RES=[
+{id:1,t:"Responsive Web Design (self-paced)",ty:"Course",i:["Web"],l:["Beginner"],g:["Learn the basics","Build a project"],m:"~20 h",d:"Learn HTML and CSS by building small pages, with no prior experience needed."},
+{id:2,t:"First Steps in Python (campus workshop)",ty:"Workshop",i:["Data & AI","Open Source"],l:["Beginner"],g:["Learn the basics"],m:"3 h, hands-on",d:"A friendly in-person session: variables, loops and a tiny quiz game. Pair programming encouraged."},
+{id:3,t:"Git & GitHub for Absolute Beginners",ty:"Guide",i:["Open Source","Web"],l:["Beginner","Some basics"],g:["Join a hackathon","Learn the basics"],m:"90 min",d:"Make your first repository, commit and pull request without fear."},
+{id:4,t:"Intro to Machine Learning with Notebooks",ty:"Course",i:["Data & AI"],l:["Some basics","Intermediate"],g:["Build a project","Get an internship"],m:"~15 h",d:"Train a simple model on a public dataset and explain the results."},
+{id:5,t:"Build Your First Android App",ty:"Workshop",i:["Mobile"],l:["Beginner","Some basics"],g:["Build a project","Join a hackathon"],m:"Half-day",d:"Follow along to ship a simple app to an emulator, step by step."},
+{id:6,t:"Cloud Fundamentals Quest",ty:"Course",i:["Cloud"],l:["Beginner","Some basics"],g:["Get an internship","Learn the basics"],m:"~8 h",d:"Short guided labs covering storage, compute and basic deployment."},
+{id:7,t:"Security Basics: Think Like a Defender",ty:"Workshop",i:["Security"],l:["Beginner","Some basics"],g:["Learn the basics","Join a hackathon"],m:"2 h",d:"Passwords, phishing and safe coding habits through games and discussion."},
+{id:8,t:"Women in Tech Study Circle",ty:"Community",i:["Web","Data & AI","Mobile","Cloud","Security","Open Source"],l:["Beginner","Some basics","Intermediate"],g:["Learn the basics","Get an internship","Build a project","Join a hackathon"],m:"Weekly, 1 h",d:"A welcoming peer group: share progress, ask any question, practise interviews together."},
+{id:9,t:"Open Source Contribution Sprint",ty:"Workshop",i:["Open Source","Web"],l:["Some basics","Intermediate"],g:["Build a project","Get an internship"],m:"Full day",d:"Pick a beginner-labelled issue and get mentor help to land your first contribution."}];
+const MEN=[
+{id:1,n:"Asha R.",r:"Software Engineer (alumna)",s:["Web","Open Source"],l:["Beginner","Some basics"],a:["Mon evening","Sat morning"],b:"Loves helping first-timers make their first pull request."},
+{id:2,n:"Meera K.",r:"Data Scientist",s:["Data & AI"],l:["Beginner","Some basics","Intermediate"],a:["Tue evening","Sun afternoon"],b:"Explains ML with everyday examples. Happy with any question."},
+{id:3,n:"Priya S.",r:"Android Developer",s:["Mobile","Web"],l:["Beginner","Some basics"],a:["Wed evening","Sat morning"],b:"Helps with first apps and hackathon teams."},
+{id:4,n:"Nandini T.",r:"Cloud Engineer",s:["Cloud","Security"],l:["Some basics","Intermediate"],a:["Thu evening","Sun afternoon"],b:"Can guide cloud certifications and internship prep."},
+{id:5,n:"Farah A.",r:"Final-year student, GDG lead",s:["Web","Mobile","Open Source"],l:["Beginner"],a:["Mon evening","Fri afternoon"],b:"A peer mentor who remembers exactly what starting felt like."},
+{id:6,n:"Divya M.",r:"Security Analyst",s:["Security"],l:["Beginner","Some basics","Intermediate"],a:["Tue evening","Fri afternoon"],b:"Makes security approachable. Great for CTF newcomers."}];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let S={p:{i:[],l:"",g:[]},rq:[],fb:[]};
+const KEY="wtm-hub-v1";
+function load(){try{const x=localStorage.getItem(KEY);if(x){S=JSON.parse(x);return}}catch(e){}seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function seed(){S.rq=[{id:101,m:2,topic:"Data & AI",slot:"Tue evening",note:"Want to start a first ML project.",alias:"Learner A",st:"Pending",mine:false,fbDone:false},{id:102,m:1,topic:"Open Source",slot:"Sat morning",note:"",alias:"Learner B",st:"Completed",mine:false,fbDone:true}];S.fb=[{r:5,c:"Felt welcoming and clear."}]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+function toast(t){const l=$("#live");l.textContent=t;l.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>l.style.display="none",3000)}
+const chk=(n,a,sel)=>a.map(v=>`<label><input type="checkbox" name="${n}" value="${esc(v)}" ${sel.includes(v)?"checked":""}>${esc(v)}</label>`).join("");
+function score(r){const p=S.p;let s=0,w=[];const im=r.i.filter(x=>p.i.includes(x));s+=im.length*2;if(im.length)w.push("matches "+im.join(", "));if(p.l&&r.l.includes(p.l)){s+=3;w.push("suits "+p.l.toLowerCase()+" level")}const gm=r.g.filter(x=>p.g.includes(x));s+=gm.length;if(gm.length)w.push("supports your goal");return{s,w}}
+function card(r,why){return `<article class="card"><h3>${esc(r.t)}</h3><p><span class="tag">${esc(r.ty)}</span>${r.l.includes("Beginner")?'<span class="tag b">Beginner-friendly</span>':""}<span class="tag">${esc(r.m)}</span></p><p>${esc(r.d)}</p><p class="mu">Topics: ${r.i.map(esc).join(", ")}</p>${why?`<p class="why">Why this: ${esc(why)}</p>`:""}</article>`}
+const V={
+start(){const p=S.p;const done=p.i.length||p.l||p.g.length;let rec="";if(done){const L=RES.map(r=>({r,...score(r)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6);rec=`<h2 id="rec">Suggested for you</h2>${L.length?`<div class="grid">${L.map(x=>card(x.r,x.w.join("; "))).join("")}</div>`:'<p>No matches yet. Try selecting more interests, or visit the study circle in Resources.</p>'}`}
+return `<h2 tabindex="-1">Start here: tell us what you’re curious about</h2><p class="mu">Three quick choices. Nothing personal is asked, and answers stay on this device.</p>
+<form onsubmit="saveP(event)"><fieldset><legend>1. Which topics interest you? (pick any)</legend><div class="opts">${chk("i",INT,p.i)}</div></fieldset>
+<fieldset><legend>2. Your experience level</legend><div class="opts">${LV.map(v=>`<label><input type="radio" name="l" value="${v}" ${p.l===v?"checked":""} required>${v}</label>`).join("")}</div></fieldset>
+<fieldset><legend>3. What do you want to achieve? (pick any)</legend><div class="opts">${chk("g",GO,p.g)}</div></fieldset>
+<button>Show my resources</button> <button type="button" class="sec" onclick="clearP()">Clear</button></form><div style="margin-top:1.2rem">${rec}</div>`},
+resources(){const t=["All",...new Set(RES.map(r=>r.ty))];return `<h2 tabindex="-1">Learning opportunities</h2><div class="row card"><div><label class="f" for="ft">Type</label><select id="ft" onchange="fres()">${t.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="f" for="fl">Level</label><select id="fl" onchange="fres()"><option>All</option>${LV.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="f" for="fi">Topic</label><select id="fi" onchange="fres()"><option>All</option>${INT.map(x=>`<option>${x}</option>`).join("")}</select></div></div><p id="rc" class="mu" aria-live="polite"></p><div id="rl" class="grid"></div>`},
+mentors(){return `<h2 tabindex="-1">Mentor directory</h2><p class="mu">Sample profiles. Sessions are short, friendly and judgement-free.</p><div class="row card"><div><label class="f" for="ms">Skill</label><select id="ms" onchange="fm()"><option>All</option>${INT.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="f" for="ml">Level supported</label><select id="ml" onchange="fm()"><option>All</option>${LV.map(x=>`<option>${x}</option>`).join("")}</select></div><div><label class="f" for="md">Available on</label><select id="md" onchange="fm()"><option>All</option>${DAYS.map(x=>`<option>${x}</option>`).join("")}</select></div></div><p id="mc" class="mu" aria-live="polite"></p><div id="ml2" class="grid"></div>`},
+requests(){const L=S.rq.filter(r=>r.mine).sort((a,b)=>b.id-a.id);return `<h2 tabindex="-1">My mentorship requests</h2>${L.length?L.map(r=>{const m=MEN.find(x=>x.id===r.m);return `<article class="card"><h3>${esc(m.n)} · ${esc(r.topic)}</h3><p>Status: <span class="st ${r.st}">${r.st}</span> <span class="mu">Preferred slot: ${esc(r.slot)}</span></p>${r.note?`<p class="mu">Your note: ${esc(r.note)}</p>`:""}${r.st==="Pending"?`<button class="sec" onclick="wd(${r.id})">Withdraw request</button>`:""}${r.st==="Completed"&&!r.fbDone?`<form onsubmit="sfb(event,${r.id})"><h4>Optional anonymous feedback</h4><label class="f" for="r${r.id}">How helpful was the session?</label><select id="r${r.id}" name="r"><option value="5">5 – Very helpful</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 – Not helpful</option></select><label class="f" for="c${r.id}">Comments (optional, please don’t include names)</label><textarea id="c${r.id}" name="c" maxlength="300" rows="2"></textarea><p><button>Send anonymously</button></p></form>`:""}${r.fbDone?'<p class="mu">Thanks for your feedback!</p>':""}</article>`}).join(""):'<p>No requests yet. <a href="#mentors">Browse mentors</a> to send your first one.</p>'}`},
+organiser(){const c=s=>S.rq.filter(r=>r.st===s).length;const av=S.fb.length?(S.fb.reduce((a,b)=>a+b.r,0)/S.fb.length).toFixed(1):"–";return `<h2 tabindex="-1">Organiser dashboard</h2><p class="mu">Demo view: in production this page would be protected by a sign-in for organisers.</p><div class="card"><strong>${S.rq.length}</strong> requests · ${ST.map(s=>`${s}: <strong>${c(s)}</strong>`).join(" · ")}</div><div class="tbl">${S.rq.length?S.rq.slice().sort((a,b)=>b.id-a.id).map(r=>{const m=MEN.find(x=>x.id===r.m);return `<article class="card"><h3>${esc(r.alias||"Anonymous learner")} → ${esc(m.n)}</h3><p>${esc(r.topic)} · ${esc(r.slot)} · <span class="st ${r.st}">${r.st}</span></p>${r.note?`<p class="mu">${esc(r.note)}</p>`:""}<div class="row"><div><label class="f" for="s${r.id}">Update status</label><select id="s${r.id}">${ST.map(s=>`<option ${s===r.st?"selected":""}>${s}</option>`).join("")}</select></div></div><p><button onclick="us(${r.id})">Save status</button></p></article>`}).join(""):"<p>No requests yet.</p>"}</div><h2>Anonymous session feedback</h2><p>${S.fb.length} responses · average rating <strong>${av}</strong>/5</p><ul class="pl">${S.fb.filter(f=>f.c).map(f=>`<li>${f.r}/5: ${esc(f.c)}</li>`).join("")}</ul><button class="sec" onclick="resetAll()">Reset demo data</button>`},
+about(){return `<h2 tabindex="-1">About this hub</h2>
+<section class="card"><h3>Barriers it addresses</h3><ul class="pl"><li><strong>“I don’t know where to start”:</strong> three-step onboarding turns choices into a short, ranked list with a reason for each pick.</li><li><strong>Fear of judgement:</strong> beginner-tagged resources, peer mentors and a study circle; requests can use a nickname.</li><li><strong>Privacy worries:</strong> no email, phone, name or login is collected; feedback is anonymous and not linked to a request.</li><li><strong>Access and time:</strong> evening and weekend slots, free resources, works on phones, keyboard-only and in dark mode.</li></ul></section>
+<section class="card"><h3>Campus rollout plan (4 weeks)</h3><ul class="pl"><li><strong>Week 1:</strong> recruit 6–8 mentors (alumnae, seniors, GDG leads) and brief them on a 30-minute session format.</li><li><strong>Week 2:</strong> launch with a QR code at the orientation, the women’s club and hostel notice boards; run a 3-hour “First Steps in Python” workshop.</li><li><strong>Week 3:</strong> organiser reviews requests every 48 hours and aims to confirm each one within 3 days.</li><li><strong>Week 4:</strong> read the anonymous feedback, fix gaps, and publish a short impact summary.</li></ul></section>
+<section class="card"><h3>Accessibility and privacy</h3><p>High-contrast colours (light and dark), labelled controls, skip link, visible focus, semantic landmarks, live status messages and a responsive layout. Data is saved only in this browser (localStorage).</p></section>
+<section class="card"><h3>Run, test and acknowledgements</h3><p><strong>Setup:</strong> a single file, so open <code>index.html</code> in any browser (no build step or dependencies).</p><p><strong>Demo test:</strong> Start here → choose Web + Beginner + Learn the basics → see suggestions → Mentors → request Farah A. → My requests shows Pending → Organiser → set to Completed → My requests → send feedback.</p><p><strong>Credits:</strong> hand-written HTML, CSS and JavaScript with no external libraries. Built with help from Claude (Anthropic). All mentors, resources and requests are fictional samples.</p></section>`}};
+function saveP(e){e.preventDefault();const f=new FormData(e.target);S.p={i:f.getAll("i"),l:f.get("l")||"",g:f.getAll("g")};save();route(true);$("#rec")&&$("#rec").scrollIntoView({behavior:"smooth"});toast("Preferences saved")}
+function clearP(){S.p={i:[],l:"",g:[]};save();route()}
+function fres(){const t=$("#ft").value,l=$("#fl").value,i=$("#fi").value;const L=RES.filter(r=>(t==="All"||r.ty===t)&&(l==="All"||r.l.includes(l))&&(i==="All"||r.i.includes(i)));$("#rc").textContent=L.length+" resources";$("#rl").innerHTML=L.map(r=>card(r)).join("")}
+function fm(){const s=$("#ms").value,l=$("#ml").value,d=$("#md").value;const L=MEN.filter(m=>(s==="All"||m.s.includes(s))&&(l==="All"||m.l.includes(l))&&(d==="All"||m.a.some(a=>a.startsWith(d))));$("#mc").textContent=L.length+" mentors";$("#ml2").innerHTML=L.map(m=>`<article class="card"><h3>${esc(m.n)}</h3><p class="mu">${esc(m.r)}</p><p>${esc(m.b)}</p><p>${m.s.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</p><p class="mu">Supports: ${m.l.join(", ")}<br>Available: ${m.a.join(", ")}</p><button onclick="rqm(${m.id})">Request mentorship</button></article>`).join("")||"<p>No mentors match. Try fewer filters.</p>"}
+function rqm(id){const m=MEN.find(x=>x.id===id),d=$("#dlg");d.innerHTML=`<form onsubmit="sendR(event,${id})"><h2 id="dt">Request ${esc(m.n)}</h2><label class="f" for="rt">Topic</label><select id="rt" name="t">${m.s.map(x=>`<option>${x}</option>`).join("")}</select><label class="f" for="rs">Preferred slot</label><select id="rs" name="s">${m.a.map(x=>`<option>${x}</option>`).join("")}</select><label class="f" for="ra">Nickname (optional, no real name needed)</label><input type="text" id="ra" name="a" maxlength="30" autocomplete="off"><label class="f" for="rn">What would you like help with? (optional)</label><textarea id="rn" name="n" rows="3" maxlength="200"></textarea><p><button>Send request</button> <button type="button" class="sec" onclick="$('#dlg').close()">Cancel</button></p></form>`;d.showModal()}
+function sendR(e,id){e.preventDefault();const f=new FormData(e.target);S.rq.push({id:Date.now(),m:id,topic:f.get("t"),slot:f.get("s"),note:f.get("n").trim(),alias:f.get("a").trim(),st:"Pending",mine:true,fbDone:false});save();$("#dlg").close();location.hash="requests";toast("Request sent")}
+function wd(id){S.rq.find(r=>r.id===id).st="Withdrawn";save();route();toast("Request withdrawn")}
+function us(id){S.rq.find(r=>r.id===id).st=$("#s"+id).value;save();route();toast("Status updated")}
+function sfb(e,id){e.preventDefault();const f=new FormData(e.target);S.fb.push({r:+f.get("r"),c:f.get("c").trim()});S.rq.find(r=>r.id===id).fbDone=true;save();route();toast("Thanks! Feedback saved anonymously")}
+function resetAll(){seed2()}
+function seed2(){S={p:{i:[],l:"",g:[]},rq:[],fb:[]};seed();save();route();toast("Demo data reset")}
+function route(keep){const h=(location.hash||"#start").slice(1);const k=V[h]?h:"start";document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("#main").innerHTML=V[k]();if(k==="resources")fres();if(k==="mentors")fm();document.title=(k==="start"?"":k[0].toUpperCase()+k.slice(1)+" · ")+"Women in Tech Hub";if(!keep){const t=$("#main h2");t&&t.focus()}}
+addEventListener("hashchange",()=>route());load();route(true);
+</script>
+</body>
+</html>
